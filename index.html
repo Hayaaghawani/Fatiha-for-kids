@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلّم مع صديقك الذكي - نطق الجمل للأطفال</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background elements for playful vibe -->
+    <div class="decorations">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="sun"></div>
+        <div class="star star-1">★</div>
+        <div class="star star-2">★</div>
+        <div class="star star-3">★</div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1 class="main-title">ردد مع صديقك البطل! 🌟</h1>
+            <p class="subtitle">اضغط على الجملة وسيقوم صديقك اللطيف بنطقها لك لترددها معه!</p>
+        </header>
+
+        <!-- Character & Speech Bubble Area -->
+        <section class="character-section">
+            <div class="speech-bubble-container">
+                <div class="speech-bubble" id="speech-bubble">
+                    <span id="bubble-text">أهلاً بك يا بطل! اضغط على أي بطاقة في الأسفل لنتحدث معاً! 👋</span>
+                </div>
+            </div>
+
+            <!-- Interactive Cartoon Character (SVG) -->
+            <div class="character-container" id="character">
+                <svg viewBox="0 0 400 400" width="100%" height="100%" class="character-svg">
+                    <!-- Shadow -->
+                    <ellipse cx="200" cy="360" rx="90" ry="15" fill="rgba(0, 0, 0, 0.15)" />
+
+                    <!-- Main Body Group -->
+                    <g class="body-group">
+                        <!-- Tail -->
+                        <path class="tail" d="M 120 310 Q 70 300 80 240 Q 90 180 120 200 Q 100 230 110 270 Z" fill="#FF8A65" />
+                        
+                        <!-- Left Foot -->
+                        <ellipse class="foot left-foot" cx="150" cy="345" rx="25" ry="18" fill="#D32F2F" />
+                        <!-- Right Foot -->
+                        <ellipse class="foot right-foot" cx="250" cy="345" rx="25" ry="18" fill="#D32F2F" />
+
+                        <!-- Body (Base shape) -->
+                        <rect class="main-body" x="110" y="150" width="180" height="200" rx="90" fill="#FF5722" />
+                        <!-- Tummy (Light Orange) -->
+                        <ellipse class="tummy" cx="200" cy="270" rx="60" ry="65" fill="#FFE0B2" />
+
+                        <!-- Left Ear -->
+                        <path class="ear left-ear" d="M 120 160 L 100 90 L 170 130 Z" fill="#FF5722" stroke="#D32F2F" stroke-width="6" stroke-linejoin="round" />
+                        <path class="ear-inner left-ear-inner" d="M 125 150 L 112 105 L 158 132 Z" fill="#FFAB91" />
+
+                        <!-- Right Ear -->
+                        <path class="ear right-ear" d="M 280 160 L 300 90 L 230 130 Z" fill="#FF5722" stroke="#D32F2F" stroke-width="6" stroke-linejoin="round" />
+                        <path class="ear-inner right-ear-inner" d="M 275 150 L 288 105 L 242 132 Z" fill="#FFAB91" />
+
+                        <!-- Left Hand/Arm -->
+                        <g class="hand-left-group">
+                            <path class="hand-left" d="M 120 220 C 90 220 70 200 70 180 C 70 160 90 170 110 190" fill="#FF5722" stroke="#D32F2F" stroke-width="6" stroke-linecap="round" />
+                        </g>
+
+                        <!-- Right Hand/Arm -->
+                        <g class="hand-right-group">
+                            <path class="hand-right" d="M 280 220 C 310 220 330 200 330 180 C 330 160 310 170 290 190" fill="#FF5722" stroke="#D32F2F" stroke-width="6" stroke-linecap="round" />
+                        </g>
+
+                        <!-- Face Group -->
+                        <g class="face">
+                            <!-- Blush Cheeks -->
+                            <ellipse class="blush left-blush" cx="150" cy="225" rx="15" ry="10" fill="#FF8A80" opacity="0.6" />
+                            <ellipse class="blush right-blush" cx="250" cy="225" rx="15" ry="10" fill="#FF8A80" opacity="0.6" />
+
+                            <!-- Eyes Group -->
+                            <g class="eyes">
+                                <!-- Left Eye -->
+                                <g class="eye left-eye-group">
+                                    <circle class="eye-white" cx="165" cy="200" r="22" fill="#FFFFFF" stroke="#37474F" stroke-width="4" />
+                                    <circle class="pupil" cx="165" cy="200" r="10" fill="#37474F" />
+                                    <circle class="sparkle-1" cx="159" cy="194" r="4" fill="#FFFFFF" />
+                                    <circle class="sparkle-2" cx="171" cy="206" r="2" fill="#FFFFFF" />
+                                </g>
+                                <!-- Right Eye -->
+                                <g class="eye right-eye-group">
+                                    <circle class="eye-white" cx="235" cy="200" r="22" fill="#FFFFFF" stroke="#37474F" stroke-width="4" />
+                                    <circle class="pupil" cx="235" cy="200" r="10" fill="#37474F" />
+                                    <circle class="sparkle-1" cx="229" cy="194" r="4" fill="#FFFFFF" />
+                                    <circle class="sparkle-2" cx="241" cy="206" r="2" fill="#FFFFFF" />
+                                </g>
+                            </g>
+
+                            <!-- Mouth Group -->
+                            <g class="mouth-group">
+                                <!-- Normal Mouth Smile -->
+                                <path class="mouth mouth-smile" d="M 185 235 Q 200 250 215 235" fill="none" stroke="#37474F" stroke-width="6" stroke-linecap="round" />
+                                <!-- Speaking Mouth (Hidden by default, shown when speaking) -->
+                                <ellipse class="mouth mouth-open" cx="200" cy="245" rx="14" ry="18" fill="#D32F2F" stroke="#37474F" stroke-width="4" style="display: none;" />
+                                <!-- Happy Open Mouth -->
+                                <path class="mouth mouth-happy" d="M 182 230 Q 200 260 218 230 Z" fill="#D32F2F" stroke="#37474F" stroke-width="4" style="display: none;" />
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Options Container -->
+        <section class="options-grid">
+            <button class="option-card color-1" data-sentence="مالك يوم الدين" data-audio-file="مالك يوم الدين.mpeg">
+                <span class="card-number">١</span>
+                <span class="card-icon">📖</span>
+                <span class="card-text">مالك يوم الدين</span>
+                <span class="play-hint">اضغط للاستماع 🔊</span>
+            </button>
+
+            <button class="option-card color-2" data-sentence="أحسنت بارك الله فيك" data-audio-file="أحسنت بارك الله فيك.mp4">
+                <span class="card-number">٢</span>
+                <span class="card-icon">🎉</span>
+                <span class="card-text">أحسنت بارك الله فيك</span>
+                <span class="play-hint">اضغط للاستماع 🔊</span>
+            </button>
+
+            <button class="option-card color-3" data-sentence="أعدها مرة أخرى" data-audio-file="أعدها مرة أخرى.mp4">
+                <span class="card-number">٣</span>
+                <span class="card-icon">🔄</span>
+                <span class="card-text">أعدها مرة أخرى</span>
+                <span class="play-hint">اضغط للاستماع 🔊</span>
+            </button>
+
+            <button class="option-card color-4" data-sentence="كررها لاخر مرة يا بطل" data-audio-file="كررها لاخر مرة يا بطل.mp4">
+                <span class="card-number">٤</span>
+                <span class="card-icon">⏳</span>
+                <span class="card-text">كررها لاخر مرة يا بطل</span>
+                <span class="play-hint">اضغط للاستماع 🔊</span>
+            </button>
+
+            <button class="option-card color-1" data-sentence="لم أسمع، ارفع صوتك قليلا" data-audio-file="لم أسمع، ارفع صوتك قليلا.mp4">
+                <span class="card-number">٥</span>
+                <span class="card-icon">👂</span>
+                <span class="card-text">لم أسمع، ارفع صوتك قليلا</span>
+                <span class="play-hint">اضغط للاستماع 🔊</span>
+            </button>
+        </section>
+
+        <!-- Extra Interaction Controls -->
+        <footer class="controls">
+            <button class="btn-action" id="btn-replay" disabled>أعد المحاولة 🔄</button>
+        </footer>
+    </main>
+
+    <!-- Confetti Canvas for Celebration -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
