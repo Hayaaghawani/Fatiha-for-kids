@@ -287,8 +287,8 @@ character.addEventListener('click', () => {
     characterSvg.classList.add('happy');
     
     const randomGiggles = [
-        "أهلاً بك يا بطل! أنا سعيد جداً بالحديث معك! 😍",
-        "أنت ذكي جداً ورائع! 🌟",
+        "أهلاً بك يا بطل! أنا سعيد جداً بالحديث معك! �",
+        "أنت ذكي جداً ورائع! ",
         "هيا نلعب ونتعلم سوياً! 🎈"
     ];
     const text = randomGiggles[Math.floor(Math.random() * randomGiggles.length)];

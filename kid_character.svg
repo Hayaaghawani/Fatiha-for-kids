@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1000" viewBox="0 0 600 1000">
+  <!-- Simple kid character in a friendly, rounded style -->
+  <defs>
+    <linearGradient id="hoodGrad" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#9b2b82" />
+      <stop offset="100%" stop-color="#7a1b63" />
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under feet -->
+  <ellipse cx="300" cy="920" rx="160" ry="26" fill="#000" opacity="0.15" />
+
+  <!-- Body / dress -->
+  <path d="M180 700 C160 580 160 540 200 420 C300 340 400 340 420 420 C460 540 460 580 420 700 Z" fill="#b23b88" />
+
+  <!-- Trim -->
+  <path d="M180 700 C260 760 340 760 420 700" fill="#d47aa8" />
+
+  <!-- Arm (left) -->
+  <ellipse cx="160" cy="540" rx="30" ry="52" fill="#f6d9c6" />
+  <!-- Arm (right) -->
+  <ellipse cx="440" cy="540" rx="30" ry="52" fill="#f6d9c6" />
+
+  <!-- Hood -->
+  <path d="M140 380 C180 180 420 180 460 380 C420 360 180 360 140 380 Z" fill="url(#hoodGrad)" stroke="#6a104e" stroke-width="2" />
+
+  <!-- Face placeholder (keeps it neutral for you to edit) -->
+  <circle cx="300" cy="360" r="80" fill="#f6d9c6" />
+
+  <!-- Eyes -->
+  <g transform="translate(260,340)">
+    <ellipse cx="-10" cy="10" rx="14" ry="18" fill="#fff" />
+    <circle cx="-10" cy="12" r="6" fill="#2a2a2a" />
+  </g>
+  <g transform="translate(340,340)">
+    <ellipse cx="10" cy="10" rx="14" ry="18" fill="#fff" />
+    <circle cx="10" cy="12" r="6" fill="#2a2a2a" />
+  </g>
+
+  <!-- Smile -->
+  <path d="M265 390 Q300 420 335 390" stroke="#8a463f" stroke-width="6" stroke-linecap="round" fill="none" />
+
+  <!-- Collar -->
+  <rect x="250" y="430" width="100" height="34" rx="10" fill="#ffffff" opacity="0.35" />
+
+  <!-- Shoes -->
+  <g transform="translate(230,760)">
+    <rect x="-50" y="0" width="120" height="40" rx="18" fill="#87206a" />
+    <rect x="90" y="0" width="120" height="40" rx="18" fill="#87206a" />
+  </g>
+
+  <!-- Friendly pointing hand on right side -->
+  <path d="M460 520 C480 512 500 520 502 540 C504 560 486 572 468 568 C454 565 446 548 460 520 Z" fill="#f6d9c6" />
+
+  <!-- Small decorative hem pattern -->
+  <path d="M200 700 C240 740 360 740 400 700" stroke="#e7a3c9" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+</svg>

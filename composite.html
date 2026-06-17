@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Character Composite Preview</title>
+  <style>
+    html,body{height:100%;margin:0}
+    .stage{position:relative;width:720px;margin:24px auto;border:1px solid #ddd}
+    .stage img{display:block;width:100%;height:auto}
+    .overlay{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+    .overlay svg{position:absolute;left:50%;top:10%;transform-origin:top left;pointer-events:auto}
+    .controls{width:720px;margin:12px auto;display:flex;gap:8px;align-items:center}
+    label{font-size:13px}
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center">Composite preview — save your photo as <strong>input.jpg</strong></h2>
+  <div class="stage">
+    <img id="bg" src="input.jpg" alt="Your photo (save attachment as input.jpg)" />
+    <div class="overlay">
+      <object id="kid" type="image/svg+xml" data="kid_character.svg"></object>
+    </div>
+  </div>
+  <div class="controls">
+    <label>Scale: <input id="scale" type="range" min="0.4" max="1.6" step="0.01" value="1"></label>
+    <label>X: <input id="x" type="range" min="-300" max="300" step="1" value="0"></label>
+    <label>Y: <input id="y" type="range" min="-200" max="200" step="1" value="0"></label>
+    <button id="export">Export PNG</button>
+  </div>
+
+<script>
+const kidObj = document.getElementById('kid');
+const scaleInput = document.getElementById('scale');
+const xInput = document.getElementById('x');
+const yInput = document.getElementById('y');
+
+function applyTransform(){
+  const svg = kidObj.contentDocument && kidObj.contentDocument.querySelector('svg');
+  if(!svg) return;
+  const s = parseFloat(scaleInput.value);
+  const x = parseInt(xInput.value,10);
+  const y = parseInt(yInput.value,10);
+  svg.style.transform = `translate(calc(50% + ${x}px), ${y}px) scale(${s})`;
+}
+
+scaleInput.oninput = applyTransform;
+xInput.oninput = applyTransform;
+yInput.oninput = applyTransform;
+
+kidObj.addEventListener('load', ()=>{
+  // give default size to svg so it fits nicely
+  const svg = kidObj.contentDocument.querySelector('svg');
+  svg.setAttribute('width','360');
+  svg.setAttribute('height','600');
+  applyTransform();
+});
+
+// Export composite to PNG using canvas
+document.getElementById('export').addEventListener('click', async ()=>{
+  const bg = document.getElementById('bg');
+  const svg = kidObj.contentDocument && kidObj.contentDocument.querySelector('svg');
+  if(!svg){ alert('SVG not loaded yet'); return; }
+  const w = bg.naturalWidth;
+  const h = bg.naturalHeight;
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  // draw background image
+  ctx.drawImage(bg,0,0,w,h);
+  // serialize svg with applied transform
+  const cloned = svg.cloneNode(true);
+  cloned.setAttribute('width', Math.round(svg.getBoundingClientRect().width) );
+  cloned.setAttribute('height', Math.round(svg.getBoundingClientRect().height) );
+  // apply computed transform to root
+  const computed = window.getComputedStyle(svg).transform;
+  if(computed && computed !== 'none'){
+    cloned.setAttribute('transform', computed);
+  }
+  const s = new XMLSerializer().serializeToString(cloned);
+  const svgBlob = new Blob([s],{type:'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(svgBlob);
+  const img = new Image();
+  img.onload = ()=>{
+    // position calculation: uses the CSS transform values
+    // For simplicity we draw at center-top area; for pixel-perfect placement, tweak the controls until it looks right then export.
+    ctx.drawImage(img, (w - img.width)/2, h*0.08, img.width, img.height);
+    URL.revokeObjectURL(url);
+    const out = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = out; a.download = 'composite.png'; a.click();
+  };
+  img.src = url;
+});
+</script>
+</body>
+</html>

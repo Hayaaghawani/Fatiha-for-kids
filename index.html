@@ -27,6 +27,26 @@
             <p class="subtitle">اضغط على الجملة وسيقوم صديقك اللطيف بنطقها لك لترددها معه!</p>
         </header>
 
+        <!-- Quick access buttons for commonly used phrases -->
+        <section class="quick-actions">
+            <button class="option-card quick-card color-2" data-sentence="لم أسمع، ارفع صوتك قليلا" data-audio-file="لم أسمع، ارفع صوتك قليلا.mp4">
+                <span class="card-icon">👂</span>
+                <span class="card-text">لم أسمع</span>
+            </button>
+            <button class="option-card quick-card color-3" data-sentence="أحسنت بارك الله فيك" data-audio-file="أحسنت بارك الله فيك.mp4">
+                <span class="card-icon">🎉</span>
+                <span class="card-text">أحسنت</span>
+            </button>
+            <button class="option-card quick-card color-4" data-sentence="أعدها مرة أخرى" data-audio-file="أعدها مرة أخرى.mp4">
+                <span class="card-icon">🔄</span>
+                <span class="card-text">أعدها</span>
+            </button>
+            <button class="option-card quick-card color-1" data-sentence="كررها لاخر مرة يا بطل" data-audio-file="كررها لاخر مرة يا بطل.mp4">
+                <span class="card-icon">⏳</span>
+                <span class="card-text">كررها</span>
+            </button>
+        </section>
+
         <!-- Character & Speech Bubble Area -->
         <section class="character-section">
             <div class="speech-bubble-container">
@@ -115,38 +135,66 @@
 
         <!-- Options Container -->
         <section class="options-grid">
-            <button class="option-card color-1" data-sentence="مالك يوم الدين" data-audio-file="مالك يوم الدين.mpeg">
+            <button class="option-card color-1" data-sentence="أعوذ بالله من الشيطان الرجيم" data-audio-file="أعوذ بالله من الشيطان الرجيم.mpeg">
                 <span class="card-number">١</span>
                 <span class="card-icon">📖</span>
+                <span class="card-text">أعوذ بالله من الشيطان الرجيم</span>
+                <span class="play-hint">اضغط للاستماع 🔊</span>
+            </button>
+
+            <button class="option-card color-2" data-sentence="بسم الله الرحمن الرحيم" data-audio-file="بسم الله الرحمن الرحيم.mpeg">
+                <span class="card-number">٢</span>
+                <span class="card-icon">🕯️</span>
+                <span class="card-text">بسم الله الرحمن الرحيم</span>
+                <span class="play-hint">اضغط للاستماع 🔊</span>
+            </button>
+
+            <button class="option-card color-3" data-sentence="الحمدلله رب العالمين" data-audio-file="الحمدلله رب العالمين.mpeg">
+                <span class="card-number">٣</span>
+                <span class="card-icon">🌙</span>
+                <span class="card-text">الحمدلله رب العالمين</span>
+                <span class="play-hint">اضغط للاستماع 🔊</span>
+            </button>
+
+            <button class="option-card color-4" data-sentence="الرحمن الرحيم" data-audio-file="الرحمن الرحيم.mpeg">
+                <span class="card-number">٤</span>
+                <span class="card-icon">☁️</span>
+                <span class="card-text">الرحمن الرحيم</span>
+                <span class="play-hint">اضغط للاستماع 🔊</span>
+            </button>
+
+            <button class="option-card color-1" data-sentence="مالك يوم الدين" data-audio-file="مالك يوم الدين.mpeg">
+                <span class="card-number">٥</span>
+                <span class="card-icon">⭐</span>
                 <span class="card-text">مالك يوم الدين</span>
                 <span class="play-hint">اضغط للاستماع 🔊</span>
             </button>
 
-            <button class="option-card color-2" data-sentence="أحسنت بارك الله فيك" data-audio-file="أحسنت بارك الله فيك.mp4">
-                <span class="card-number">٢</span>
-                <span class="card-icon">🎉</span>
-                <span class="card-text">أحسنت بارك الله فيك</span>
+            <button class="option-card color-2" data-sentence="اياك نعبد واياك نستعين" data-audio-file="اياك نعبد واياك نستعين.mpeg">
+                <span class="card-number">٦</span>
+                <span class="card-icon">🙏</span>
+                <span class="card-text">اياك نعبد واياك نستعين</span>
                 <span class="play-hint">اضغط للاستماع 🔊</span>
             </button>
 
-            <button class="option-card color-3" data-sentence="أعدها مرة أخرى" data-audio-file="أعدها مرة أخرى.mp4">
-                <span class="card-number">٣</span>
-                <span class="card-icon">🔄</span>
-                <span class="card-text">أعدها مرة أخرى</span>
+            <button class="option-card color-3" data-sentence="اهدنا الصراط المستقيم" data-audio-file="اهدنا الصراط المستقيم.mpeg">
+                <span class="card-number">٧</span>
+                <span class="card-icon">🛤️</span>
+                <span class="card-text">اهدنا الصراط المستقيم</span>
                 <span class="play-hint">اضغط للاستماع 🔊</span>
             </button>
 
-            <button class="option-card color-4" data-sentence="كررها لاخر مرة يا بطل" data-audio-file="كررها لاخر مرة يا بطل.mp4">
-                <span class="card-number">٤</span>
-                <span class="card-icon">⏳</span>
-                <span class="card-text">كررها لاخر مرة يا بطل</span>
+            <button class="option-card color-4" data-sentence="صراط الذين أنعمت عليهم" data-audio-file="صراط الذين أنعمت عليهم.mpeg">
+                <span class="card-number">٨</span>
+                <span class="card-icon">✨</span>
+                <span class="card-text">صراط الذين أنعمت عليهم</span>
                 <span class="play-hint">اضغط للاستماع 🔊</span>
             </button>
 
-            <button class="option-card color-1" data-sentence="لم أسمع، ارفع صوتك قليلا" data-audio-file="لم أسمع، ارفع صوتك قليلا.mp4">
-                <span class="card-number">٥</span>
-                <span class="card-icon">👂</span>
-                <span class="card-text">لم أسمع، ارفع صوتك قليلا</span>
+            <button class="option-card color-1" data-sentence="غير المغضوب عليهم ولا الضالين" data-audio-file="غير المغضوب عليهم ولا الضالين.mpeg">
+                <span class="card-number">٩</span>
+                <span class="card-icon">🕊️</span>
+                <span class="card-text">غير المغضوب عليهم ولا الضالين</span>
                 <span class="play-hint">اضغط للاستماع 🔊</span>
             </button>
         </section>
